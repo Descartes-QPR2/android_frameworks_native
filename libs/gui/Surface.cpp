@@ -3577,3 +3577,9 @@ void Surface::ProducerListenerProxy::setOnDroppedCallback(
 }
 
 }; // namespace android
+
+extern "C" void _ZN7android7SurfaceC1ERKNS_2spINS_22IGraphicBufferProducerEEEbRKNS1_INS_7IBinderEEE(
+        android::Surface* thiz, const android::sp<android::IGraphicBufferProducer>& bufferProducer,
+        bool controlledByApp, const android::sp<android::IBinder>& surfaceControlHandle) {
+    new (thiz) android::Surface(bufferProducer, controlledByApp, surfaceControlHandle);
+}
